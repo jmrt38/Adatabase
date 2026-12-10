@@ -1,6 +1,6 @@
 # Dictionnaire
 
-Objet(numero, description, categorie, etat, poids, situation, date_entree typeCollecte, destination, prix, finalite)
+Objet(numero, description, categorie, etat, poids, situation, date_entree, typeCollecte, destination, prix, finalite)
 
 reparation(benevole, nom_objet, date, temps, competence_demandee, resultat)
 
