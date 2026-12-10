@@ -11,3 +11,5 @@ benevole(nom, prenom, telephone, date-adhesion, competences)
 atelier(nom, date, duree, nb_places, benevole, participants_inscrits, presence)
 
 adhérent(nom, prenom, adresse, mail, telephone)
+
+donneur(nom, prenom, telephone, EstAdhérent, objet)
