@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: laremise-db
+    environment:
+      POSTGRES_USER: ada
+      POSTGRES_PASSWORD: ada
+      POSTGRES_DB: laremise
+    ports:
+      - "5432:5432"
+    volumes:
+      - laremise-data:/var/lib/postgresql/data
+
+volumes:
+  laremise-data:
