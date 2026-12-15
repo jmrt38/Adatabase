@@ -1,8 +1,7 @@
 create type type_depot as enum ('boutique','domicile');
-create type libelle_categorie as enum ('mobilier','electroménager','livres','vaisselle','textile','jouets','bricolage');
 create type etat as enum ('bon état','à reparer','hors service');
 create type statut as enum ('arrivé','en réparation','en rayon','vendu','recyclé');
-create type resultat_reparation as enum ('reussie','echouée');
+create type resultat_reparation as enum ('réussie','échouée');
 create type mode_paiement as enum ('cb','cash','cheque');
 
 create table competence (
@@ -33,7 +32,7 @@ create table vente(
 );
 
 create table categorie(
-id serial primary key,
+id serial primary key
 libelle varchar (50) not null
 );
 
@@ -73,7 +72,7 @@ create table objet(
   id serial primary key,
   numero_objet integer not null,
   statut statut not null,
-  date_mise_en_rayon date not null,
+  date_mise_en_rayon date,
   prix integer not null,
   description_objet varchar (100) not null,
   etat etat not null,
