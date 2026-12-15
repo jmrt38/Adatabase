@@ -1,6 +1,6 @@
 
 /*R1*/
-objet (numero_objet, situation, date_mise_en_rayon, prix, description, etat, poids, finalite)
+objet (numero_objet, statut, date_mise_en_rayon, prix, description, etat, poids, finalite)
 categorie(libelle)
 vente(date,mode_paiement,prix_paye)
 reparation(benevole,nom-objet,date_reparation,temps_reparation,resultat)
@@ -11,8 +11,8 @@ atelier(nom,date,durée,nombre_place,nombre_participants)
 personne(nom,prenom,telephone,numero_donateur)
 
 /*R2*/
-objet (numero_objet, situation, date_mise_en_rayon, prix,description,etat,poids,finalite,#idcategorie,#idvente,#iddepot)
-reparation(nom-objet,date_reparation,temps_reparation,resultat,#idobjet,#idbenevole)
+objet (numero_objet, statut, date_mise_en_rayon, prix,description,etat,poids,#idcategorie,#idvente,#iddepot)
+reparation(date_reparation,temps_reparation,resultat,#idobjet,#idbenevole)
 atelier(nom,date,durée,nombre_place,nombre_participants,idbenevole)
 depot(numero_depot,type,date_depot,idpersonne)
 
