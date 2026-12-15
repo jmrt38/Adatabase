@@ -1,0 +1,51 @@
+create type type_depot as enum ('boutique','domicile');
+create type libelle_categorie as enum ('mobilier','electroménager','livres','vaisselle','textile','jouets','bricolage');
+create type etat as enum ('bon état','à reparer','hors service');
+create type statut as enum ('arrivé','en réparation','en rayon','vendu','recycle');
+create type resultat_reparation as enum ('reussie','echouée');
+create type mode_paiement as enum ('cb','cash','cheque');
+
+create table competence (
+  id serial primary key,
+  nom varchar (30) not null,
+);
+
+create table benevole(
+  id serial primary key,
+  nom varchar(50) not null,
+  prenom varchar (50) not null,
+  telephone varchar(20) not null,
+  date_entree date not null,
+);
+
+create table personne(
+  id serial primary key,
+  nom varchar(50) not null,
+  prenom varchar (50) not null,
+  telephone varchar(20) not null,
+  adherent boolean default false  
+);
+
+create table vente(
+  id serial primary key,
+  date_vente date not null,
+  mode_paiement mode_paiement not null,
+);
+
+create table categorie(
+id serial primary key,
+libelle varchar (50) not null,
+);
+
+create table benevole_competence(
+  id serial primary key,
+  comptence_id integer not null references competence(id),
+  benevole_id integer not null references benevole(id),
+);
+
+create table atelier(
+  id serial primary key,
+  nom_atelier varchar (50) not null,
+  date_atelier date not null,
+  duree_atelier 
+)

@@ -2,13 +2,13 @@
 /*R1*/
 objet (numero_objet, situation, date_mise_en_rayon, prix, description, etat, poids, finalite)
 categorie(libelle)
-vente(numero_objet,date,mode_paiement,prix_paye)
+vente(date,mode_paiement,prix_paye)
 reparation(benevole,nom-objet,date_reparation,temps_reparation,resultat)
 depot(numero_depot,type,date_depot)
-benevole(nom,prenom,telephone,date_entree,competence)
+benevole(nom,prenom,telephone,date_entree)
 competence(nom)
 atelier(nom,date,durée,nombre_place,nombre_participants)
-personne(nom,prenom,telephone,mail,date_inscription,presence,numero_donateur)
+personne(nom,prenom,telephone,numero_donateur)
 
 /*R2*/
 objet (numero_objet, situation, date_mise_en_rayon, prix,description,etat,poids,finalite,#idcategorie,#idvente,#iddepot)
