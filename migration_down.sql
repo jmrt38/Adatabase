@@ -1,0 +1,2 @@
+DROP TABLE IF EXISTS reparation, objet, inscription_atelier, depot, atelier, benevole_competence, categorie, vente, personne, benevole, competence CASCADE;
+DROP TYPE IF EXISTS type_depot, libelle_categorie, etat, statut, resultat_reparation, mode_paiement CASCADE;
