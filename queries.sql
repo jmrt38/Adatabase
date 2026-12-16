@@ -1,14 +1,34 @@
-/*Combien d'objets avons-nous reçus le mois dernier, et quel poids total ?*/
+/*1.Combien d'objets avons-nous reçus le mois dernier, et quel poids total ?*/
+SELECT COUNT(objet.id),SUM(objet.poids) FROM objet
+INNER JOIN depot ON objet.depot_id = depot.id
+WHERE date_depot >= '2026-11-01'
+AND date_depot < '2026-12-01';
+
+/*2.Quels objets sont actuellement en rayon, et depuis combien de temps ?*/
+SELECT(objet.id),situation, date_mise_en_rayon, AGE(CURRENT_DATE, date_mise_en_rayon)
+FROM objet
+WHERE situation = 'en rayon';
 
 
+/*3.Quelle catégorie se vend le mieux ? Laquelle rapporte le plus ?*/
 
 
-/*Quels objets sont actuellement en rayon, et depuis combien de temps ?*/
-/*Quelle catégorie se vend le mieux ? Laquelle rapporte le plus ?*/
-/*Combien d'heures de bénévolat ont été consacrées à la réparation cette année ?*/
-/*Quel est le taux de réussite des réparations, par bénévole et globalement ?*/
-/*Quelles personnes nous ont fait plus de trois dépôts ?*/
-/*Quel poids total avons-nous détourné de la déchetterie (tout ce qui n'est pas recyclé) ?*/
-/*Quel est le taux de présence réelle sur nos ateliers ?*/
-/*Quels bénévoles ont la compétence « électricité » ?*/
-/*Quels objets sont en rayon depuis plus de six mois et devraient être sortis ?*/
+/*4.Combien d'heures de bénévolat ont été consacrées à la réparation cette année ?*/
+
+/*5.Quel est le taux de réussite des réparations, par bénévole et globalement ?*/
+SELECT 
+
+/*6.Quelles personnes nous ont fait plus de trois dépôts ?*/
+
+/*7.Quel poids total avons-nous détourné de la déchetterie (tout ce qui n'est pas recyclé) ?*/
+
+/*8.Quel est le taux de présence réelle sur nos ateliers ?*/
+
+/*9.Quels bénévoles ont la compétence « électricité » ?*/
+
+/*10.Quels objets sont en rayon depuis plus de six mois et devraient être sortis ?*/
+
+SELECT(objet.id),date_mise_en_rayon, situation
+FROM objet
+WHERE situation = 'en rayon'
+AND date_mise_en_rayon <'2026-06-16';
